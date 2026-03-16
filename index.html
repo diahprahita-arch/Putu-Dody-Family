@@ -1,0 +1,187 @@
+<!DOCTYPE html><html><head>
+<meta charset="UTF-8"><!-- agar ukuran normal di HP --><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Kartu Nyepi</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&display=swap" rel="stylesheet"><style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:serif;
+}
+
+/* COVER */
+
+#cover{
+position:fixed;
+width:100%;
+height:100%;
+background-image:url("pura.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:flex-end;
+transition:1s;
+}
+
+/* teks pengirim */
+
+.pengirim{
+position:absolute;
+bottom:180px;
+width:100%;
+text-align:center;
+font-size:clamp(30px,6vw,44px);
+font-family:'Playfair Display', serif;
+color:#FFD700;
+text-shadow:0 4px 15px rgba(0,0,0,0.9);
+line-height:1.4;
+padding:0 20px;
+}
+
+/* tombol buka */
+
+#buka{
+position:absolute;
+bottom:90px;
+padding:18px 40px;
+font-size:clamp(20px,4.5vw,26px);
+background:gold;
+border:none;
+border-radius:14px;
+cursor:pointer;
+box-shadow:0 8px 25px rgba(0,0,0,0.5);
+}
+
+/* HALAMAN UCAPAN */
+
+#content{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:white;
+animation:fade 2s;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+#content img{
+max-width:92%;
+border-radius:20px;
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+/* tombol share */
+
+.share{
+margin-top:28px;
+padding:16px 32px;
+font-size:clamp(18px,4vw,22px);
+background:#25D366;
+color:white;
+border:none;
+border-radius:12px;
+cursor:pointer;
+}
+
+/* ANIMASI KELOPAK BUNGA */
+
+.kelopak{
+position:fixed;
+top:-50px;
+pointer-events:none;
+animation:jatuh linear infinite;
+}
+
+@keyframes jatuh{
+
+0%{
+transform:translateY(-50px) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0.7;
+}
+
+}
+
+</style></head><body><!-- COVER --><div id="cover"><div class="pengirim">
+Putu Dody Sekeluarga<br>
+Mengirimkan Anda Ucapan
+</div><button id="buka" onclick="bukaKartu()">Buka Ucapan</button>
+
+</div><!-- ISI KARTU --><div id="content"><img src="wanita.jpg"><button class="share" onclick="shareWA()">Share WhatsApp</button>
+
+</div><!-- SUARA GONG --><audio id="gong">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/24/audio_0fefcc4b68.mp3?filename=gong-hit-1-17759.mp3" type="audio/mpeg">
+</audio><!-- MUSIK GAMELAN --><audio id="musik" loop>
+<source src="gamelan.mp3" type="audio/mpeg">
+</audio><script>
+
+/* fungsi buka kartu */
+
+function bukaKartu(){
+
+var gong = document.getElementById("gong");
+gong.currentTime = 0;
+gong.play();
+
+document.getElementById("cover").style.opacity="0";
+
+setTimeout(function(){
+
+document.getElementById("cover").style.display="none";
+document.getElementById("content").style.display="flex";
+
+},800);
+
+setTimeout(function(){
+
+document.getElementById("musik").play();
+
+},1200);
+
+}
+
+/* share whatsapp */
+
+function shareWA(){
+
+var pesan="Rahajeng Rahina Nyepi 🙏\n\nPutu Dody Sekeluarga Mengirimkan Anda Ucapan";
+
+var link="https://wa.me/?text="+encodeURIComponent(pesan);
+
+window.open(link);
+
+}
+
+/* ANIMASI KELOPAK BUNGA */
+
+function buatKelopak(){
+
+var bunga=document.createElement("div");
+
+bunga.className="kelopak";
+bunga.innerHTML="🌸";
+
+bunga.style.left=Math.random()*100+"vw";
+bunga.style.animationDuration=(6+Math.random()*6)+"s";
+bunga.style.fontSize=(18+Math.random()*22)+"px";
+
+document.body.appendChild(bunga);
+
+setTimeout(function(){
+bunga.remove();
+},12000);
+
+}
+
+setInterval(buatKelopak,500);
+
+</script></body>
+</html>
